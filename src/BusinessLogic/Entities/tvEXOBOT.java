@@ -1,7 +1,8 @@
 package BusinessLogic.Entities;
 
 import BusinessLogic.Interfaces.tvIIAEXO;
-import Infrastructure.tvCMD;
+import Infrastucture.tvCMD;
+
 import java.util.Random;
 
 public abstract class tvEXOBOT implements tvIIAEXO {

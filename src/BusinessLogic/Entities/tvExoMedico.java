@@ -1,8 +1,8 @@
 package BusinessLogic.Entities;
 
-import Infrastructure.tvCMD;
+import Infrastucture.tvCMD;
 
-public class tvExoMedico extends tvExobot {
+public class tvExoMedico extends tvEXOBOT {
 
     public tvExoMedico(int id) {
         super(id, "ExoMedico");

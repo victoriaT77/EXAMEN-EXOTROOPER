@@ -57,13 +57,13 @@ public abstract class IAStyle {
 
     // ---------------- RECURSOS ----------------
     public static final URL URL_MAIN =
-            IAStyle.class.getResource("src\\Infrastucture\\Resource\\Img\\Logo.png");
+            IAStyle.class.getResource("/Infrastucture/Resource/Img/Logo.png");
 
     public static final URL URL_LOGO =
             IAStyle.class.getResource("/UserInterface/Resource/Img/Logo.png");
 
     public static final URL URL_SPLASH =
-            IAStyle.class.getResource("src\\Infrastucture\\Resource\\Img\\Logo.png");
+            IAStyle.class.getResource("/Infrastucture/Resource/Img/Logo.png");
 
     public static final URL URL_MENU =
             IAStyle.class.getResource("/UserInterface/Resource/Img/Menu.png");

@@ -2,9 +2,11 @@ package UserInterface.Form;
 
 import BusinessLogic.Entities.tvEXOBOT;
 import BusinessLogic.Entities.tvExoMedico;
+import Infrastucture.tvCMD;
 import BusinessLogic.Entities.tvExoAsalto;
-import Infrastructure.tvCMD;
-import Infrastructure.Tools.CMDColor; 
+import BusinessLogic.Entities.tvExoInfanteria;
+import BusinessLogic.Entities.tvExoComando;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -17,7 +19,7 @@ public class tvExoPanel extends JPanel {
     private DefaultTableModel tvModeloTabla;
     private JComboBox<String> tvCmbTipoExobot;
     private JButton tvBtnAgregar;
-    private JButton tvBtnBuscar;   [cite_start]// Puntos extra [cite: 89]
+    private JButton tvBtnBuscar;   
     private JButton tvBtnEntrenar;
     private JButton tvBtnAccion;
 
@@ -27,8 +29,8 @@ public class tvExoPanel extends JPanel {
 
     public tvExoPanel() {
         // Configuración del Panel
-        this.setLayout(null); // Layout absoluto como en tu ejemplo
-        this.setBackground(Color.WHITE); // Fondo blanco limpio
+        this.setLayout(null); 
+        this.setBackground(Color.WHITE); 
         
         tvListaRobots = new ArrayList<>();
         tvInicializarComponentes();
@@ -54,7 +56,7 @@ public class tvExoPanel extends JPanel {
         tvBtnAgregar.addActionListener(e -> tvAgregarExobot());
         this.add(tvBtnAgregar);
 
-        // Botón Buscar (Punto Extra)
+        // Botón Buscar
         tvBtnBuscar = new JButton("Buscar");
         tvBtnBuscar.setBounds(290, 40, 100, 30);
         tvBtnBuscar.addActionListener(e -> tvBuscarPorTipo());
@@ -63,7 +65,6 @@ public class tvExoPanel extends JPanel {
         // --- 3. TABLA (GRILLA) ---
         String[] columnas = {"IdExobot", "TipoExobot", "Entreno", "No. Accion"};
         
-        // Modelo no editable
         tvModeloTabla = new DefaultTableModel(null, columnas) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -73,7 +74,7 @@ public class tvExoPanel extends JPanel {
 
         tvTablaExobots = new JTable(tvModeloTabla);
         JScrollPane scrollPane = new JScrollPane(tvTablaExobots);
-        scrollPane.setBounds(20, 90, 600, 250); // Ajusta tamaño según necesites
+        scrollPane.setBounds(20, 90, 600, 250); 
         this.add(scrollPane);
 
         // --- 4. BOTONES INFERIORES ---
@@ -94,19 +95,18 @@ public class tvExoPanel extends JPanel {
         String tipoSeleccionado = (String) tvCmbTipoExobot.getSelectedItem();
         tvEXOBOT nuevoRobot = null;
 
-        [cite_start]// Lógica de creación según selección [cite: 8-19]
+        // Aquí estaba tu error antes, asegúrate de que el switch esté limpio
         switch (tipoSeleccionado) {
             case "ExoMedico":
                 nuevoRobot = new tvExoMedico(tvContadorId++);
                 break;
             case "ExoAsalto":
+                // Si tienes la clase creada descomenta la siguiente línea:
                 nuevoRobot = new tvExoAsalto(tvContadorId++); 
                 break;
-            // Agrega aquí los casos para Infa y Comando si tienes las clases
             default:
-                // Si no tienes la clase creada, usa una genérica o asalto por ahora
-                 nuevoRobot = new tvExoAsalto(tvContadorId++);
-                 nuevoRobot = new tvExoMedico(tvContadorId++); // Temporal para que no falle
+                // Por defecto para evitar nulos si seleccionan otro
+                nuevoRobot = new tvExoAsalto(tvContadorId++);
                 break;
         }
 
@@ -117,7 +117,6 @@ public class tvExoPanel extends JPanel {
         }
     }
 
-    [cite_start]// [cite: 89] Punto extra: Buscar
     private void tvBuscarPorTipo() {
         String tipoBusqueda = (String) tvCmbTipoExobot.getSelectedItem();
         ArrayList<tvEXOBOT> filtrados = new ArrayList<>();
@@ -127,7 +126,7 @@ public class tvExoPanel extends JPanel {
                 filtrados.add(bot);
             }
         }
-        tvMostrarGrilla(filtrados); // Muestra solo los encontrados
+        tvMostrarGrilla(filtrados); 
     }
 
     private void tvEntrenarRobot() {
@@ -136,10 +135,9 @@ public class tvExoPanel extends JPanel {
             int id = (int) tvTablaExobots.getValueAt(fila, 0);
             for (tvEXOBOT bot : tvListaRobots) {
                 if (bot.tvGetId() == id) {
-                    // Llama a la lógica de negocio (Expertos aleatorios, BioSensor, etc.)
                     if(bot.tvEntrenar()) {
                         JOptionPane.showMessageDialog(this, "Entrenamiento completado.");
-                        tvMostrarGrilla(tvListaRobots); // Refresca para ver el "SI"
+                        tvMostrarGrilla(tvListaRobots); 
                     }
                     return;
                 }
@@ -152,15 +150,13 @@ public class tvExoPanel extends JPanel {
     private void tvAccionRobot() {
         int fila = tvTablaExobots.getSelectedRow();
         if (fila >= 0) {
-            // Lógica similar a entrenar pero llamando a tvAccionArma
-             JOptionPane.showMessageDialog(this, "¡Pium Pium! (Implementar lógica completa)");
-             // Aquí llamarías a bot.tvAccionArma(...) leyendo del archivo
+             JOptionPane.showMessageDialog(this, "Acción ejecutada (Implementar lógica completa)");
+             // Aquí iría la lógica de disparar/asistir similar a entrenar
         } else {
             JOptionPane.showMessageDialog(this, "Seleccione un robot.");
         }
     }
 
-    // Refresca la tabla visualmente
     private void tvMostrarGrilla(ArrayList<tvEXOBOT> lista) {
         tvModeloTabla.setRowCount(0);
         for (tvEXOBOT bot : lista) {

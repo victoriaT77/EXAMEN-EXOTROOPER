@@ -4,7 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Container;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import Infrastructure.Resource.IAStyle; 
+import Infrastucture.Resource.IAStyle; 
 
 public class MainForm extends JFrame {
 
