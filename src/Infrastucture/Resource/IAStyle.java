@@ -63,10 +63,10 @@ public abstract class IAStyle {
             IAStyle.class.getResource("/UserInterface/Resource/Img/Logo.png");
 
     public static final URL URL_SPLASH =
-            IAStyle.class.getResource("/Infrastucture/Resource/Img/Logo.png");
+            IAStyle.class.getResource("/Infrastucture/Resource/Img/Splash.png");
 
     public static final URL URL_MENU =
-            IAStyle.class.getResource("/UserInterface/Resource/Img/Menu.png");
+            IAStyle.class.getResource("/UserInterface/Resource/Img/Logo.png");
 
     // ---------------- BORDES ----------------
     public static CompoundBorder createBorderRect() {

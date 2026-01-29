@@ -1,60 +1,41 @@
-PRAGMA foreign_keys = ON;
-
-DROP TABLE IF EXISTS ExoBot;
-DROP TABLE IF EXISTS Persona;
-DROP TABLE IF EXISTS Catalogo;
-DROP TABLE IF EXISTS CatalogoTipo;
-DROP TABLE IF EXISTS IABot;
-
-CREATE TABLE CatalogoTipo (
-    idCatalogoTipo     INTEGER PRIMARY KEY AUTOINCREMENT,
-    Nombre             VARCHAR(30) NOT NULL UNIQUE,
-    Descripcion        VARCHAR(90) NOT NULL,
-    Estado             VARCHAR(1) NOT NULL DEFAULT 'A',
-    FechaCreacion      DATETIME DEFAULT (datetime('now','localtime')),
-    FechaModificacion  DATETIME
+CREATE TABLE tvSoldado (
+    tvCedula VARCHAR(20) PRIMARY KEY NOT NULL, 
+    tvNombreCompleto VARCHAR(100) NOT NULL,
+    tvClave VARCHAR(50) NOT NULL
 );
 
-CREATE TABLE Catalogo (
-    idCatalogo         INTEGER PRIMARY KEY AUTOINCREMENT,
-    idCatalogoTipo     INTEGER NOT NULL,
-    Nombre             VARCHAR(30) NOT NULL,
-    Descripcion        VARCHAR(90) NOT NULL,
-    Estado             VARCHAR(1) NOT NULL DEFAULT 'A',
-    FechaCreacion      DATETIME DEFAULT (datetime('now','localtime')),
-    FechaModificacion  DATETIME,
-    FOREIGN KEY (idCatalogoTipo) REFERENCES CatalogoTipo(idCatalogoTipo)
+CREATE TABLE tvCatalogoArma (
+    tvTipoExobotRef VARCHAR(50) PRIMARY KEY NOT NULL,
+    tvNombreArma VARCHAR(50) NOT NULL,
+    tvTipoMunicion VARCHAR(50) NOT NULL,
+    tvAccionAsociada VARCHAR(50) NOT NULL
 );
 
-CREATE TABLE IABot (
-    idIABot            INTEGER PRIMARY KEY AUTOINCREMENT,
-    Nombre             VARCHAR(30) NOT NULL,
-    Descripcion        VARCHAR(90) NOT NULL,
-    Observacion        TEXT,
-    FechaCreacion      DATETIME DEFAULT (datetime('now','localtime')),
-    FechaModificacion  DATETIME
+CREATE TABLE tvExobot (
+    tvIdExobot INTEGER PRIMARY KEY AUTOINCREMENT, 
+    tvTipoExobot VARCHAR(50) NOT NULL,
+    tvEntrenado VARCHAR(2) DEFAULT 'NO',
+    tvNroAccion INTEGER DEFAULT 0,
+    tvBateria INTEGER DEFAULT 100,
+    tvCedulaSoldado VARCHAR(20),
+    FOREIGN KEY(tvCedulaSoldado) REFERENCES tvSoldado(tvCedula),
+    FOREIGN KEY(tvTipoExobot) REFERENCES tvCatalogoArma(tvTipoExobotRef)
 );
 
-CREATE TABLE ExoBot (
-    idExoBot           INTEGER PRIMARY KEY AUTOINCREMENT,
-    idIABot            INTEGER NOT NULL,
-    Nombre             TEXT NOT NULL,
-    Serie              TEXT NOT NULL,
-    FOREIGN KEY (idIABot) REFERENCES IABot(idIABot)
+CREATE TABLE tvBitacora (
+    tvIdLog INTEGER PRIMARY KEY AUTOINCREMENT,
+    tvFechaHora DATETIME DEFAULT CURRENT_TIMESTAMP,
+    tvTipoEvento VARCHAR(10),
+    tvMensaje TEXT,
+    tvIdExobot INTEGER,
+    FOREIGN KEY(tvIdExobot) REFERENCES tvExobot(tvIdExobot)
 );
 
-CREATE TABLE Persona (
-    idPersona               INTEGER PRIMARY KEY AUTOINCREMENT,
-    idCatalogoTipoPersona   INTEGER NOT NULL,
-    idCatalogoSexo          INTEGER NOT NULL,
-    idCatalogoEstadoCivil   INTEGER NOT NULL,
-    Cedula                  TEXT NOT NULL UNIQUE,
-    Nombre                  TEXT NOT NULL,
-    Apellido                TEXT NOT NULL,
-    Estado                  VARCHAR(1) NOT NULL DEFAULT 'A',
-    FechaCreacion           DATETIME DEFAULT (datetime('now','localtime')),
-    FechaModifica           DATETIME,
-    FOREIGN KEY (IdCatalogoTipoPersona) REFERENCES Catalogo(idCatalogo),
-    FOREIGN KEY (IdCatalogoSexo)        REFERENCES Catalogo(idCatalogo),
-    FOREIGN KEY (IdCatalogoEstadoCivil) REFERENCES Catalogo(idCatalogo)
-);
+INSERT INTO tvSoldado (tvCedula, tvNombreCompleto, tvClave) VALUES ('patmic', 'Patricio Michael Paccha', '123');
+INSERT INTO tvSoldado (tvCedula, tvNombreCompleto, tvClave) VALUES ('0850426867', 'Victoria Jureisy Torres Quiñonez', '123');
+
+INSERT INTO tvCatalogoArma VALUES ('ExoAsalto', 'Fusil', 'Municion', 'disparar');
+INSERT INTO tvCatalogoArma VALUES ('ExoExplorador', 'GPS', 'Energia', 'detectar');
+INSERT INTO tvCatalogoArma VALUES ('ExoInfanteria', 'Misil', 'Municion', 'disparar');
+INSERT INTO tvCatalogoArma VALUES ('ExoMedico', 'BioSensor', 'Energia', 'asistir');
+INSERT INTO tvCatalogoArma VALUES ('ExoComando', 'Laser', 'Municion', 'disparar');
